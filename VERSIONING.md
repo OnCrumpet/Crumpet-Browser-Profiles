@@ -21,7 +21,12 @@ Both are written by `npm run index`; never edit them by hand.
 A site's folder holds `profile.json`, and may hold
 `profile-from-<version>.json` files: the profile for that version of Crumpet
 Browser and later. Each file is for the versions from its own up to the next
-file's, so the ranges never overlap.
+file's, so the ranges never overlap. For YouTube today:
+
+| File | Profile version | In `index.json` | In `index-v2.json` |
+|---|---|---|---|
+| `profiles/youtube.com/profile.json` | 1.2.0 | yes | no (every version that reads it has a later file) |
+| `profiles/youtube.com/profile-from-0.5.1.json` | 1.3.0 | no | `"app": ">=0.5.1"` |
 
 - **A change every supported version can read** (a selector, a value they
   all know): edit the newest file of the folder. If that is `profile.json`,

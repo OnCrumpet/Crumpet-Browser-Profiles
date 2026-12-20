@@ -31,6 +31,8 @@ Longboard became Crumpet Browser at 0.4.0, and the words changed with the name:
 `CrumpetBrowser_TV_<chip>_<year>/<version> (CrumpetBrowser, <system>)`. [The site has
 not been measured again with the new words.]
 
+| `player.keys`, `player.seek` | `"preview"` with the remote's play, fast forward and rewind (1.3.0). The TV app seeks through a preview of its own: fast forward and rewind pause the video and move the preview 10 s a key after the first, which only opens it, and play takes the video there. Crumpet Browser's skips (the desktop's media keys, which KDE Plasma sends it over its media controls) then land and play, where before they did nothing and a held fast forward left the video paused. Needs a Crumpet Browser newer than 0.4.4: older ones refuse this profile whole. So 1.3.0 is `profile-from-0.5.1.json`, listed in `index-v2.json` for 0.5.1 and later, and `profile.json` stays at 1.2.0 for 0.5.0 and earlier (VERSIONING.md) |
+
 ## How to use it
 
 Go to the site, by any address: it opens in the TV app. A link to one video
@@ -70,6 +72,14 @@ By script, 2026-11-21, with Crumpet Browser 0.3.13's code:
   Crumpet Browser's Home. Before 0.3.29 a Back that was not the Escape or
   Backspace key went through the page's history, which the app adds to
   each time a video is left, and opened the videos watched again.
+
+- Seeking, 2026-12-20, signed out, on Plasma Bigscreen (Kinoite 45) with
+  the packaged branch `remote-seeking` of Crumpet Browser and this profile
+  served from a local copy of the catalogue, keys from a virtual remote
+  through KDE's media keys: ⏭ +10 s, landed 1.4 s after the key; fast
+  forward held 1.6 s +40 s, landed 3.7 s after; rewind held 1.6 s −40 s;
+  ⏮ −10 s; each played on. What the app answers was measured first over
+  DevTools: keys by number (228, 227, 179), not by name.
 
 **Not tested:** signing in (the app does it with a code on another device,
 and a scripted run of Crumpet Browser never presses sign-up controls), the app's
