@@ -37,7 +37,11 @@ const isStr = (v) => typeof v === 'string';
 const isStrArr = (v) => Array.isArray(v) && v.every(isStr);
 const MAX_SELECTOR = 300;
 const MAX_LIST = 50;
-const PLAYER_KEYS = ['Space', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'k', 'j', 'l', 'f', 'm'];
+const PLAYER_KEYS = [
+  'Space', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'k', 'j', 'l', 'f', 'm',
+  // A remote's own media keys, for an app made for TVs (the Crumpet Browser release after 0.4.4 and later).
+  'MediaPlayPause', 'MediaFastForward', 'MediaRewind',
+];
 /** A selector: text, not blank, not over-long. The template's empty entries are allowed there only. */
 const isSelector = (v, template) => isStr(v) && v.length <= MAX_SELECTOR && (template || v.trim().length > 0);
 const isSelectors = (v, template) => Array.isArray(v) && v.length <= MAX_LIST && v.every((x) => isSelector(x, template));
@@ -112,7 +116,9 @@ export function checkProfile(p, where, { template = false } = {}) {
   }
 
   if (isObj(p.player)) {
-    onlyKeys(p.player, ['container', 'controls', 'close', 'keys'], `${where} player`);
+    onlyKeys(p.player, ['container', 'controls', 'close', 'keys', 'seek'], `${where} player`);
+    if (p.player.seek !== undefined && !['keys', 'video', 'preview'].includes(p.player.seek))
+      fail(where, '"player.seek" must be "keys", "video" or "preview"');
     for (const k of ['container', 'controls', 'close']) {
       if (p.player[k] !== undefined && !isSelector(p.player[k], template)) fail(where, `"player.${k}" must be a selector`);
     }

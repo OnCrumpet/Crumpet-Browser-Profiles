@@ -2,7 +2,7 @@
   "longboard": 1,
   "id": "youtube-tv",
   "name": "YouTube on TV",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "authors": [
     "AndrewGBest"
   ],
@@ -25,5 +25,13 @@
   },
   "evidence": {
     "outline": "outline.txt"
+  },
+  "player": {
+    "keys": {
+      "playPause": "MediaPlayPause",
+      "back": "MediaRewind",
+      "forward": "MediaFastForward"
+    },
+    "seek": "preview"
   }
 }
