@@ -122,6 +122,9 @@ for (const spec of specs) {
   if (index.verifiedSites.length !== new Set(raw.verifiedSites).size) problems.push(`${who}: drops some of the verified sites`);
   // A release with ranges chooses one entry per profile; an older one takes them all.
   const taken = catalogue.entriesFor ? catalogue.entriesFor(index, release.version).take : index.profiles;
+  // Nothing taken from a full index checks nothing: most likely a branch that still says the last release's version.
+  if (taken.length === 0 && index.profiles.length > 0)
+    problems.push(`${who}: takes none of the ${index.profiles.length} entries, so nothing was checked (give its version with @)`);
   for (const e of taken) {
     const file = join(root, e.path);
     if (!existsSync(file)) {
