@@ -2,11 +2,14 @@
 // Exit code 1 and a list of problems if anything is wrong.
 //
 // The format is defined by Crumpet Browser (src/shared/profile.ts in its
-// repository); this is the same set of rules written again so this
-// repository needs nothing installed. If the two disagree, Crumpet Browser's is
-// right: it is what decides whether a profile is used.
-import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+// repository); this is the same set of rules written again, for the newest
+// format, so a quick check needs nothing fetched. If the two disagree,
+// Crumpet Browser's is right: it is what decides whether a profile is used.
+// That every supported release reads what its index promises it is checked
+// with each release's own code, by check-releases.mjs.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { FIRST_V2, VARIANT, compare, filesOf, parseVersion, siteFolders, versionText } from './layout.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const problems = [];
@@ -37,7 +40,11 @@ const isStr = (v) => typeof v === 'string';
 const isStrArr = (v) => Array.isArray(v) && v.every(isStr);
 const MAX_SELECTOR = 300;
 const MAX_LIST = 50;
-const PLAYER_KEYS = ['Space', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'k', 'j', 'l', 'f', 'm'];
+const PLAYER_KEYS = [
+  'Space', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'k', 'j', 'l', 'f', 'm',
+  // A remote's own media keys, for an app made for TVs (Crumpet Browser 0.5.0 and later; 0.4.4 refuses them).
+  'MediaPlayPause', 'MediaFastForward', 'MediaRewind',
+];
 /** A selector: text, not blank, not over-long. The template's empty entries are allowed there only. */
 const isSelector = (v, template) => isStr(v) && v.length <= MAX_SELECTOR && (template || v.trim().length > 0);
 const isSelectors = (v, template) => Array.isArray(v) && v.length <= MAX_LIST && v.every((x) => isSelector(x, template));
@@ -112,7 +119,9 @@ export function checkProfile(p, where, { template = false } = {}) {
   }
 
   if (isObj(p.player)) {
-    onlyKeys(p.player, ['container', 'controls', 'close', 'keys'], `${where} player`);
+    onlyKeys(p.player, ['container', 'controls', 'close', 'keys', 'seek'], `${where} player`);
+    if (p.player.seek !== undefined && !['keys', 'video', 'preview'].includes(p.player.seek))
+      fail(where, '"player.seek" must be "keys", "video" or "preview"');
     for (const k of ['container', 'controls', 'close']) {
       if (p.player[k] !== undefined && !isSelector(p.player[k], template)) fail(where, `"player.${k}" must be a selector`);
     }
@@ -187,26 +196,44 @@ function checkVerified() {
 function checkProfiles() {
   const dir = join(root, 'profiles');
   const ids = new Map();
-  for (const name of readdirSync(dir).sort()) {
+  for (const name of siteFolders(root)) {
     const folder = join(dir, name);
-    if (!statSync(folder).isDirectory()) continue;
     const where = `profiles/${name}`;
     if (!DOMAIN.test(name)) fail(where, 'folder must be named after the site\'s main domain');
-    for (const f of ['profile.json', 'outline.txt', 'NOTES.md']) {
+    for (const f of ['outline.txt', 'NOTES.md']) {
       if (!existsSync(join(folder, f))) fail(where, `missing ${f}`);
     }
-    if (!existsSync(join(folder, 'profile.json'))) continue;
-    const p = readJson(join(folder, 'profile.json'), `${where}/profile.json`);
-    if (!p) continue;
-    checkProfile(p, `${where}/profile.json`);
+    // Only the names the index builder knows: a misspelt one would be left out of both indexes without a word.
+    for (const f of readdirSync(folder))
+      if (f.endsWith('.json') && f !== 'profile.json' && !VARIANT.test(f))
+        fail(where, `"${f}" is not a profile file name: use profile.json, or profile-from-<version>.json (VERSIONING.md)`);
+    const files = filesOf(folder);
+    if (files.length === 0) fail(where, 'missing profile.json');
     if (existsSync(join(folder, 'outline.txt'))) checkOutline(join(folder, 'outline.txt'), `${where}/outline.txt`);
-    const hosts = p?.match?.hosts ?? [];
-    if (Array.isArray(hosts) && !hosts.includes(name)) fail(where, `"match.hosts" must include "${name}"`);
-    if (isStr(p.id)) {
-      if (ids.has(p.id)) fail(where, `id "${p.id}" is already used by ${ids.get(p.id)}`);
-      ids.set(p.id, where);
+    let id = null;
+    let previous = null;
+    for (const f of files) {
+      const at = `${where}/${f.file}`;
+      if (f.from && compare(f.from, FIRST_V2) < 0)
+        fail(at, `starts before ${versionText(FIRST_V2)}, the first version that reads index-v2.json; older versions all read profile.json`);
+      const p = readJson(join(folder, f.file), at);
+      if (!p) continue;
+      checkProfile(p, at);
+      const hosts = p?.match?.hosts ?? [];
+      if (Array.isArray(hosts) && !hosts.includes(name)) fail(at, `"match.hosts" must include "${name}"`);
+      if (p?.evidence?.outline && p.evidence.outline !== 'outline.txt') fail(at, '"evidence.outline" must be "outline.txt"');
+      if (!isStr(p.id)) continue;
+      // Every file in a folder is a version of one profile, each later than the one before.
+      if (id === null) {
+        id = p.id;
+        if (ids.has(p.id)) fail(where, `id "${p.id}" is already used by ${ids.get(p.id)}`);
+        ids.set(p.id, where);
+      } else if (p.id !== id) fail(at, `"id" must be "${id}", as in the folder's other files`);
+      const version = parseVersion(p.version);
+      if (version && previous && compare(version, previous.version) <= 0)
+        fail(at, `"version" must be later than ${previous.file}'s ${versionText(previous.version)}`);
+      if (version) previous = { file: f.file, version };
     }
-    if (p?.evidence?.outline && p.evidence.outline !== 'outline.txt') fail(where, '"evidence.outline" must be "outline.txt"');
   }
 }
 

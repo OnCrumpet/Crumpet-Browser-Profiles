@@ -1,0 +1,79 @@
+{
+  "longboard-index": 2,
+  "profiles": [
+    {
+      "id": "disneyplus",
+      "name": "Disney+",
+      "version": "1.0.0",
+      "hosts": [
+        "disneyplus.com",
+        "*.disneyplus.com"
+      ],
+      "app": ">=0.5.1",
+      "path": "profiles/disneyplus.com/profile.json",
+      "sha256": "317ff4c511ff3b2ed1c51a6c2a89cafc21522473e119fb87fca128afab6010b6"
+    },
+    {
+      "id": "spotify-web-player",
+      "name": "Spotify web player",
+      "version": "1.1.0",
+      "hosts": [
+        "open.spotify.com"
+      ],
+      "app": ">=0.5.1",
+      "path": "profiles/open.spotify.com/profile.json",
+      "sha256": "157076b6d77505db60be33264c3d7ae0899877969733b93fc4cc962de50806a2"
+    },
+    {
+      "id": "xbox-cloud-gaming",
+      "name": "Xbox Cloud Gaming",
+      "version": "1.0.0",
+      "hosts": [
+        "play.xbox.com"
+      ],
+      "app": ">=0.5.1",
+      "path": "profiles/play.xbox.com/profile.json",
+      "sha256": "42de02c1c8e16b95d717fc216e56b31805338dd0c9490c57b9544d0a73093b15"
+    },
+    {
+      "id": "primevideo",
+      "name": "Prime Video",
+      "version": "1.0.0",
+      "hosts": [
+        "primevideo.com",
+        "*.primevideo.com"
+      ],
+      "app": ">=0.5.1",
+      "path": "profiles/primevideo.com/profile.json",
+      "sha256": "9ffc02c8f1791171419370f89776b202505a51c5e74aab5c30681dd3a171d00e"
+    },
+    {
+      "id": "apple-tv",
+      "name": "Apple TV",
+      "version": "1.0.0",
+      "hosts": [
+        "tv.apple.com"
+      ],
+      "app": ">=0.5.1",
+      "path": "profiles/tv.apple.com/profile.json",
+      "sha256": "42848502ffd3473b6b204272faddb42716ceef845bdebc56ae5a9a6ebc4229a2"
+    },
+    {
+      "id": "youtube-tv",
+      "name": "YouTube on TV",
+      "version": "1.2.0",
+      "hosts": [
+        "youtube.com",
+        "www.youtube.com"
+      ],
+      "app": ">=0.5.1",
+      "path": "profiles/youtube.com/profile.json",
+      "sha256": "c58da6099d15936442b5cf85907f73e61647f21f3f55ba05e890f46aebd5ee72"
+    }
+  ],
+  "verifiedSites": [
+    "primevideo.com",
+    "tv.apple.com",
+    "youtube.com"
+  ]
+}

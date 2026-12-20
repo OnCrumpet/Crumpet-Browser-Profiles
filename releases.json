@@ -1,0 +1,4 @@
+{
+  "about": "The versions of Crumpet Browser this catalogue still promises profiles to (VERSIONING.md). Each is checked with its own code against the index it reads. A ref is a tag or a branch of OnCrumpet/Crumpet-Browser.",
+  "releases": ["v0.4.4", "v0.5.0", "main"]
+}

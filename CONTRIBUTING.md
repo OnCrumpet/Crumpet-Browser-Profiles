@@ -12,7 +12,12 @@
    selectors if it is long; several pages can go in one file, each begun by
    a line starting with `####`. Lines starting with `#` are notes.
 5. Add `NOTES.md`: what you tested, on what device and input, and the date.
-6. Run `npm run index` and `npm run check`, then open a pull request.
+6. Run `npm run index`, `npm run check` and `npm run check:releases`,
+   then open a pull request.
+
+If your change uses something only a newer Crumpet Browser can read, put it
+in `profile-from-<version>.json` beside the old file instead of changing
+`profile.json`: [VERSIONING.md](VERSIONING.md) says how.
 
 What reviewers look for:
 
@@ -21,7 +26,9 @@ What reviewers look for:
 - the site still works in Crumpet Browser's generic mode without the profile;
 - nothing is copied from the site: no artwork, text or code;
 - one profile per site. To improve an existing one, edit it and raise its
-  version.
+  version (the newest file of its folder, VERSIONING.md);
+- every supported release reads what its index promises it
+  (`npm run check:releases`).
 
 The automatic check validates the profile's shape, refuses unknown keys and
 scripts, and refuses an outline that has a line with a space or an address in
