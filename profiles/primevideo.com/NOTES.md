@@ -15,6 +15,7 @@ The site's name is used only to say which website this file is for.
 |---|---|
 | `match.hosts` | The website. Its sign-in pages live on other domains and are driven in generic mode |
 | `view.canvas` | 960x540: at this size the site still shows its full navigation bar and four cards to a row |
+| `focus.initial` | The play button of a title's page, so the highlight starts there. It is in the outline (signed in, 2026-11-13); that Resume is the same button has not been seen |
 | `focus.scrollPrevious`, `focus.scrollNext` | The arrows of the top carousel and of each row of cards. Pressed when left or right runs out; never highlighted |
 | `player.container` | What the site's player lives in, so the background trailer on a title's page is not taken for the player |
 | `player.keys` | The site's player answers to Space and the left and right arrows |

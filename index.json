@@ -35,13 +35,13 @@
     {
       "id": "primevideo",
       "name": "Prime Video",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "hosts": [
         "primevideo.com",
         "*.primevideo.com"
       ],
       "path": "profiles/primevideo.com/profile.json",
-      "sha256": "9ffc02c8f1791171419370f89776b202505a51c5e74aab5c30681dd3a171d00e"
+      "sha256": "03b1d64308306a7508c24c912ac7ef4e6ebba1801b114445afc90636b8419ea1"
     },
     {
       "id": "apple-tv",
