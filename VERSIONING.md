@@ -79,9 +79,11 @@ since a branch says the version of the last release until it is released.
 The newest two minor versions of Crumpet Browser get profile updates (today
 0.5 and 0.4). `releases.json` lists, for each, its newest release and its
 last release before a change in which index it reads, plus Crumpet
-Browser's `main`: today `v0.4.4`, `v0.5.0`, `v0.5.1` and `main`.
+Browser's `main`: today `v0.4.4`, `v0.5.0`, `v0.5.3` and `main`.
 
-- **When a release is tagged,** add it to `releases.json`.
+- **When a release is tagged,** add it to `releases.json`. It takes the place
+  of the one before it in the same minor version, unless that one is the last
+  before a change of index.
 - **When a minor version leaves the window,** take its releases out.
 - **When no release left in `releases.json` reads an index file,** set
   `frozen: true` for it in `scripts/layout.mjs`. It is then never written
