@@ -77,9 +77,10 @@ since a branch says the version of the last release until it is released.
 ## Support window
 
 The newest two minor versions of Crumpet Browser get profile updates (today
-0.5 and 0.4). `releases.json` lists, for each, its newest release and its
+0.6 and 0.5). `releases.json` lists, for each, its newest release and its
 last release before a change in which index it reads, plus Crumpet
-Browser's `main`: today `v0.4.4`, `v0.5.0`, `v0.5.3` and `main`.
+Browser's `main`: today `v0.5.0`, `v0.5.3`, `v0.6.0` and `main`. `v0.4.4` is
+outside that window and still listed, until it is decided to take 0.4 out.
 
 - **When a release is tagged,** add it to `releases.json`. It takes the place
   of the one before it in the same minor version, unless that one is the last
